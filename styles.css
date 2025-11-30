@@ -1,0 +1,189 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.display-container {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.display {
+  font-size: 2.5rem;
+  color: white;
+  text-align: right;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  word-wrap: break-word;
+  word-break: break-all;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  padding: 20px;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-number {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-number:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #63358a 100%);
+}
+
+.btn-operator {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.btn-operator:hover {
+  background: linear-gradient(135deg, #e082ea 0%, #e4465b 100%);
+}
+
+.btn-clear {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
+}
+
+.btn-clear:hover {
+  background: linear-gradient(135deg, #e95f89 0%, #edcf2f 100%);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #333;
+  /* Updated grid span for delete button */
+  grid-column: span 2;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #eedbc1 0%, #eba58e 100%);
+}
+
+.btn-equals {
+  background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%);
+  color: white;
+  /* Updated grid span for equals button */
+  grid-column: span 2;
+  font-size: 2rem;
+}
+
+.btn-equals:hover {
+  background: linear-gradient(135deg, #37b5de 0%, #5e75c5 100%);
+}
+
+/* Removed btn-zero grid span */
+
+/* Added styling for function buttons */
+.btn-function {
+  background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+  color: white;
+  font-size: 1.3rem;
+}
+
+.btn-function:hover {
+  background: linear-gradient(135deg, #1fbebf 0%, #220656 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .calculator {
+    padding: 20px;
+  }
+
+  .display {
+    font-size: 2rem;
+    min-height: 50px;
+  }
+
+  .btn {
+    padding: 16px;
+    font-size: 1.2rem;
+  }
+
+  .btn-equals {
+    font-size: 1.6rem;
+  }
+
+  /* Added responsive styling for function buttons */
+  .btn-function {
+    font-size: 1.1rem;
+  }
+}
+
+/* Dark theme touch */
+@media (prefers-color-scheme: dark) {
+  .calculator {
+    background: rgba(30, 30, 30, 0.95);
+  }
+
+  .btn-delete {
+    color: white;
+  }
+}
